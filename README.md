@@ -4,8 +4,6 @@
 
 A bilingual (Persian RTL / English LTR) static educational website about the human mind, substance dependency and recovery.
 
-> ⚠️ Educational draft. The content was drafted with AI assistance and has **not** been reviewed by a medical expert. It is not medical advice.
-> ⚠️ پیش‌نویس آموزشی. محتوا با کمک هوش مصنوعی تهیه شده و متخصص پزشکی آن را بازبینی **نکرده** است.
 
 ## Features | امکانات
 - Fully pre-rendered Persian and English pages with separate metadata, hreflang and sitemap
