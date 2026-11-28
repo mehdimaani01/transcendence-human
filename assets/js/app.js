@@ -1,0 +1,21 @@
+import {initSearch} from './search.js';
+import {initBackground} from './animations.js';
+const d=document, body=d.body, lang=body.dataset.lang;
+d.documentElement.classList.add('js');
+const store=v=>{try{localStorage.setItem('th-lang',v)}catch{}};
+store(lang);
+// Language switch: same page, keeping filters and section anchor
+const sw=d.getElementById('lang-switch');
+sw.addEventListener('click',()=>{store(sw.dataset.to);const u=new URL(sw.getAttribute('href'),location.href);u.search=location.search;u.hash=location.hash;sw.href=u.href});
+const menu=d.getElementById('menu-btn'), nav=d.getElementById('nav');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+d.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+const top=d.getElementById('to-top');
+addEventListener('scroll',()=>{top.hidden=scrollY<500},{passive:true});
+top.addEventListener('click',()=>{scrollTo({top:0});d.getElementById('main').setAttribute('tabindex','-1');d.getElementById('main').focus({preventScroll:true})});
+for(const box of d.querySelectorAll('[data-diagram]'))box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));box.querySelector('p').textContent=b.dataset.text});
+const items=d.querySelectorAll('.reveal');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -30px'});items.forEach(x=>io.observe(x))}else items.forEach(x=>x.classList.add('in'));
+initSearch(); initBackground();
